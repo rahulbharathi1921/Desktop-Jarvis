@@ -1,78 +1,40 @@
-# 🤖 JARVIS - Cross-Platform Voice Assistant
+# 🎙️ Jarvis Voice Assistant
 
-<div align="center">
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.7+-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-green?style=for-the-badge" alt="Platform">
+  <img src="https://img.shields.io/badge/License-MIT-red?style=for-the-badge" alt="License">
+  <img src="https://img.shields.io/badge/Version-2.0-brightgreen?style=for-the-badge" alt="Version">
+</p>
 
-[![Python 3.7+](https://img.shields.io/badge/Python-3.7+-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-green?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-red?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge)
+> A powerful, cross-platform voice-controlled desktop assistant powered by Python. Just say the word and Jarvis will handle the rest!
 
-**Your intelligent voice-controlled desktop companion that works everywhere!**
+## 🌟 Features
 
-[🚀 Quick Start](#-quick-start) • [✨ Features](#-features) • [🎤 Commands](#-voice-commands) • [🛠️ Installation](#️-installation)
+| Feature | Description |
+|---------|-------------|
+| 🎤 **Voice Recognition** | Natural language voice commands with wake-word activation |
+| 🔊 **Text-to-Speech** | Responsive voice feedback using pyttsx3 |
+| 🌐 **Web Integration** | Search Google, YouTube, and Wikipedia with voice |
+| 📱 **App Launcher** | Auto-detects and opens installed applications |
+| 🎵 **Music Player** | Plays music from your local music directories |
+| 😄 **Entertainment** | Tells jokes, provides system info, time & date |
+| 🌍 **Cross-Platform** | Works seamlessly on Windows, macOS, and Linux |
 
-</div>
-
----
-
-## ✨ Features
-
-🎯 **Zero Configuration Required** - Works out of the box on any platform  
-🌍 **True Cross-Platform** - Windows, macOS, and Linux support  
-🎵 **Smart Music Player** - Finds and plays music from standard directories  
-🔍 **Universal App Launcher** - Auto-detects and opens installed applications  
-🌐 **Web Integration** - Search Google, YouTube, Wikipedia with voice  
-🎪 **Entertainment** - Jokes, system info, time/date announcements  
-🧠 **Natural Language** - Understands context and variations in commands  
-
-## 🎤 Voice Commands
-
-### 🌅 Wake Up Jarvis
-```
-"Hey Jarvis" | "Wake up" | "Jarvis" | "Power on"
-```
-
-### 🔍 Web Search
-```
-"Search Google for machine learning"
-"YouTube artificial intelligence tutorials"  
-"Wikipedia quantum computing"
-"Open Gmail" | "Open ChatGPT"
-```
-
-### 📱 Launch Applications
-```
-"Open Chrome" | "Open Firefox" | "Open Brave"
-"Open VS Code" | "Open file manager"
-"Open terminal" | "Open text editor"
-```
-
-### 🎵 Media & Entertainment
-```
-"Play music" | "Play song"
-"Tell me a joke" | "Make me laugh"
-"What time is it?" | "What's the date?"
-"System information"
-```
-
-### 😴 Sleep Mode
-```
-"Sleep" | "Go to sleep" | "Goodbye" | "Bye"
-```
-
-## 🛠️ Installation
+## 🚀 Quick Start
 
 ### Prerequisites
-- 🐍 Python 3.7 or higher
-- 🎤 Working microphone
-- 🌐 Internet connection
 
-### Quick Setup
+- **Python 3.7+** - [Download Python](https://www.python.org/downloads/)
+- **Microphone** - Working microphone for voice input
+- **Internet Connection** - Required for voice recognition and web search
+
+### Installation
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/C0de-N1nja/Voice-Desktop-Assistant.git
-   cd Voice-Desktop-Assistant
+   git clone https://github.com/C0de-N1nja/Jarvis-Voice-Assistant.git
+   cd Jarvis-Voice-Assistant
    ```
 
 2. **Install dependencies**
@@ -80,115 +42,159 @@
    pip install -r requirements.txt
    ```
 
-3. **Run Jarvis**
+3. **Run the assistant**
    ```bash
    python jarvis.py
    ```
 
-That's it! No configuration files, no setup wizards, no platform-specific tweaks needed! 🎉
+That's it! 🎉 Jarvis is ready to assist you.
+
+## 📖 Voice Commands
+
+### Wake Up
+```
+"Hey Jarvis" | "Wake up" | "Jarvis" | "Power on"
+```
+
+### Web Search
+```
+"Search Google for [query]"
+"YouTube [topic] videos"
+"Wikipedia [topic]"
+"Open Gmail" | "Open ChatGPT"
+```
+
+### Applications
+```
+"Open Chrome" | "Open Firefox" | "Open Brave"
+"Open VS Code" | "Open file manager"
+"Open terminal" | "Open text editor"
+```
+
+### Media & Info
+```
+"Play music" | "Play song"
+"Tell me a joke"
+"What time is it?" | "What's the date?"
+"System information"
+```
+
+### Sleep Mode
+```
+"Sleep" | "Goodbye" | "Bye"
+```
 
 ## 📦 Dependencies
 
-```bash
-pyttsx3==2.90          # Text-to-speech engine
+```
+pyttsx3==2.90           # Text-to-speech engine
 SpeechRecognition==3.10.0  # Voice recognition
 wikipedia==1.4.0       # Wikipedia API
-pywhatkit==5.4         # YouTube integration  
-pyaudio==0.2.11        # Audio processing
+pywhatkit==5.4         # YouTube & web automation
+pyaudio==0.2.11        # Audio input/output
 ```
 
 ## 🏗️ Project Structure
 
 ```
-jarvis-assistant/
-├── 🤖 jarvis.py           # Main assistant
-├── 📋 requirements.txt    # Dependencies
+jarvis-voice-assistant/
+├── 🤖 jarvis.py           # Main voice assistant (full-featured)
+├── 🎵 music_bot.py        # Standalone music bot
+├── 📋 requirements.txt    # Python dependencies
 ├── 📖 README.md          # This file
 ├── 📄 LICENSE            # MIT License
-└── 🎵 music/             # Optional music folder
-    └── (your music files)
+└── 🎶 music/             # Add your music files here
 ```
 
-## 🖥️ Platform Support
+## 💻 Platform-Specific Setup
 
-| Platform | Status | Features |
-|----------|--------|----------|
-| 🪟 **Windows** | ✅ Full Support | Native app detection, Windows-specific commands |
-| 🍎 **macOS** | ✅ Full Support | Spotlight integration, macOS app paths |
-| 🐧 **Linux** | ✅ Full Support | Desktop environment detection, package managers |
+### Windows
+```bash
+# No additional setup required!
+python jarvis.py
+```
+
+### macOS
+```bash
+# Install portaudio if needed
+brew install portaudio
+pip install pyaudio
+
+# Grant microphone permission in System Preferences > Security & Privacy
+python jarvis.py
+```
+
+### Linux (Ubuntu/Debian)
+```bash
+# Install audio dependencies
+sudo apt-get update
+sudo apt-get install espeak espeak-data libespeak1 libespeak-dev
+sudo apt-get install python3-pyaudio portaudio19-dev
+
+python jarvis.py
+```
 
 ## 🎵 Music Setup
 
 Jarvis automatically searches for music in:
-- 📂 `~/Music` (Standard music directory)
-- 📂 `./music` (Project music folder)  
-- 📂 `./data/music` (Legacy support)
+- `~/Music` (Standard music directory)
+- `./music` (Project music folder)
 
 **Supported formats:** MP3, WAV, FLAC, M4A, OGG, WMA, AAC
 
-## 🔧 Smart Features
+## 🔧 Configuration
 
-### 🎯 Auto-Detection
-- **Applications**: Automatically finds installed browsers, editors, terminals
-- **Music**: Searches standard music directories across platforms  
-- **System**: Adapts commands based on your operating system
+### Custom Wake Words
 
-### 🧠 Natural Language
-- Understands command variations: "play music" = "play song" = "music"
-- Context-aware responses based on conversation flow
-- Graceful error handling with helpful suggestions
+Edit `jarvis.py` to modify wake words:
 
-### 🛡️ Cross-Platform Compatibility
 ```python
-# Windows
-os.startfile(app_path)
-
-# macOS  
-subprocess.Popen(["open", app_path])
-
-# Linux
-subprocess.Popen(["xdg-open", app_path])
+self.wake_words = ["wake up", "hey jarvis", "jarvis", "power on"]
 ```
 
-## 🎪 Fun Commands to Try
+### Adjust Voice Settings
 
-```bash
-# Entertainment
-"Tell me a joke"
-"What's my system information?"
-
-# Productivity  
-"Open file manager"
-"Search Google for Python tutorials"
-"Open terminal"
-
-# Quick Access
-"Open Gmail"
-"YouTube music videos"
-"Wikipedia artificial intelligence"
+```python
+# In jarvis.py - adjust speech rate
+engine.setProperty("rate", 170)  # Default: 170 words per minute
 ```
 
 ## 🐛 Troubleshooting
 
-### 🎤 Microphone Issues
+### Microphone Not Detected
 ```bash
-# Test microphone access
-python -c "import speech_recognition as sr; print('Mic access:', sr.Microphone.list_microphone_names())"
+python -c "import speech_recognition as sr; print(sr.Microphone.list_microphone_names())"
 ```
 
-### 🔊 Audio Issues (Linux)
-```bash
-sudo apt-get install espeak espeak-data libespeak1 libespeak-dev
-sudo apt-get install python3-pyaudio portaudio19-dev
-```
+### Speech Recognition Not Working
+- Check your internet connection
+- Ensure microphone is not muted
+- Try adjusting the energy threshold in settings
 
-### 🍎 macOS Setup
-```bash
-brew install portaudio
-pip install pyaudio
-```
+### Audio Playback Issues
+- Install appropriate codecs for your OS
+- Check system volume settings
 
+## 🤝 Contributing
 
-## 📜 License
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📝 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## ⭐ Show Your Support
+
+If you find this project useful, please give it a star on GitHub!
+
+---
+
+<p align="center">
+  Made with ❤️ by <a href="https://github.com/C0de-N1nja">C0de-N1nja</a>
+</p>

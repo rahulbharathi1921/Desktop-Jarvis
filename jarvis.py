@@ -64,6 +64,7 @@ class JarvisAssistant:
             return engine
         except Exception as e:
             self.logger.error(f"TTS initialization failed: {e}")
+            print("Warning: TTS engine could not be initialized. Using text-only mode.")
             return None
 
     def speak(self, text: str):
@@ -149,10 +150,11 @@ class JarvisAssistant:
             
             try:
                 if self.system_os == "windows":
-                    if app_path.endswith('.exe'):
-                        subprocess.Popen([app_path])
-                    else:
-                        os.startfile(app_path)
+                    # Use cmd /c to properly handle Windows executables
+                        if app_path.endswith('.exe'):
+                            subprocess.Popen([app_path], creationflags=subprocess.CREATE_NO_WINDOW if hasattr(subprocess, 'CREATE_NO_WINDOW') else 0)
+                        else:
+                            os.startfile(app_path)
                 elif self.system_os == "darwin":  # macOS
                     if app_path.endswith('.app'):
                         subprocess.Popen(["open", app_path])
@@ -311,8 +313,13 @@ class JarvisAssistant:
             Path.home() / "music", 
             Path("./music"),
             Path("./data/music"),
-            Path("/home") / os.getenv("USER", "") / "Music" if self.system_os == "linux" else Path(),
         ]
+        
+        # Add Linux-specific path if applicable
+        if self.system_os == "linux":
+            user = os.getenv("USER", "")
+            if user:
+                music_dirs.append(Path(f"/home/{user}/Music"))
         
         # Find music files
         songs = []
@@ -393,41 +400,50 @@ class JarvisAssistant:
         r.pause_threshold = 1
         r.energy_threshold = 200
         
-        with sr.Microphone() as source:
-            status = "Listening..." if self.conversation_active else "Say a wake word..."
-            print(f"🎤 {status}")
-            
-            self.is_listening = True
-            
-            try:
-                if not self.conversation_active:
-                    r.adjust_for_ambient_noise(source, duration=0.5)
-                
-                audio = r.listen(source, timeout=5, phrase_time_limit=5)
-                self.is_listening = False
-                
-            except sr.WaitTimeoutError:
-                self.is_listening = False
-                return "None"
-            except Exception as e:
-                self.logger.error(f"Microphone error: {e}")
-                self.is_listening = False
-                return "None"
-
         try:
-            print("🔍 Recognizing...")
-            query = r.recognize_google(audio, language="en-US")
-            print(f"👤 You said: {query}")
-            return query
-            
-        except sr.UnknownValueError:
-            if self.conversation_active:
-                print("❓ Sorry, I didn't understand that")
-            return "None"
-        except sr.RequestError as e:
-            self.logger.error(f"Speech service error: {e}")
-            print("🔌 Speech recognition service unavailable")
-            return "None"
+            with sr.Microphone() as source:
+                status = "Listening..." if self.conversation_active else "Say a wake word..."
+                print(f"🎤 {status}")
+                
+                self.is_listening = True
+                
+                try:
+                    if not self.conversation_active:
+                        r.adjust_for_ambient_noise(source, duration=0.5)
+                    
+                    audio = r.listen(source, timeout=5, phrase_time_limit=5)
+                    self.is_listening = False
+                    
+                except sr.WaitTimeoutError:
+                    self.is_listening = False
+                    return "none"
+                except Exception as e:
+                    self.logger.error(f"Microphone error: {e}")
+                    self.is_listening = False
+                    return "none"
+
+            try:
+                print("🔍 Recognizing...")
+                query = r.recognize_google(audio, language="en-US")
+                print(f"👤 You said: {query}")
+                return query
+                
+            except sr.UnknownValueError:
+                if self.conversation_active:
+                    print("❓ Sorry, I didn't understand that")
+                return "none"
+            except sr.RequestError as e:
+                self.logger.error(f"Speech service error: {e}")
+                print("🔌 Speech recognition service unavailable")
+                return "none"
+                
+        except OSError as e:
+            self.logger.error(f"Microphone access error: {e}")
+            print("🎤 Error: Could not access microphone. Please check permissions.")
+            return "none"
+        except Exception as e:
+            self.logger.error(f"Unexpected error in take_command: {e}")
+            return "none"
 
     def process_command(self, query: str) -> bool:
         """Process voice commands and return whether to continue conversation"""
