@@ -195,6 +195,4 @@ If you find this project useful, please give it a star on GitHub!
 
 ---
 
-<p align="center">
-  Made with ❤️ by <a href="https://github.com/C0de-N1nja">C0de-N1nja</a>
-</p>
+
